@@ -32,7 +32,7 @@ nmap -sV -p- 127.0.0.1
 | `-sV` | Detecta serviço e versão em cada porta aberta |
 | `-p-` | Varre as 65535 portas (o padrão só varre as 1000 mais comuns) |
 
-![scan completo](cyberLabs/01-nmap-recon/evidences/nmap-sV.png)
+![scan completo](evidences/nmap-sV.png)
 
 **Resultado:** 14 portas abertas e 65521 fechadas (`conn-refused`).
 Como o scan foi no `127.0.0.1`, ele inclui serviços do meu próprio host
@@ -46,7 +46,7 @@ na 39403). O alvo do lab é a porta **80/tcp: Apache httpd 2.4.25 (Debian)**.
 ```bash
 nmap -sC -sV -p 8080 127.0.0.1
 ```
-![porta 8080 fechada](cyberLabs/01-nmap-recon/evidences/nmap-sV-port.png)
+![porta 8080 fechada](evidences/nmap-sV-port.png)
 
 **Resultado:** `8080/tcp closed`. Não há nada escutando ali, porque o container
 foi publicado na 80. Ficou como lição: **confirmar o mapeamento de portas
@@ -73,7 +73,7 @@ nmap -sC -sV -p 80 127.0.0.1
 ## Visão do defensor: o scan nos logs
 Logs do Apache do container (`/var/log/apache2/access.log`):
 
-![log do apache](cyberLabs/01-nmap-recon/evidences/log-dvwa.png)
+![log do apache](evidences/log-dvwa.png)
 
 | Evidência no log | Interpretação |
 |---|---|
